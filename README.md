@@ -1,6 +1,6 @@
 # Jaker - Performance-first Faker Java Library
 
-Jaker is a small, performance-first Java faker library (v1.0.3).
+Jaker is a small, performance-first Java faker library (v1.0.4).
 
 ## Quickstart (JitPack):
 
@@ -21,7 +21,7 @@ Then add the dependency:
 <dependency>
   <groupId>com.github.EzFramework</groupId>
   <artifactId>jaker</artifactId>
-  <version>1.0.3</version>
+  <version>1.0.4</version>
 </dependency>
 ```
 
@@ -162,13 +162,13 @@ The core `jaker` module contains the code. Locale data is shipped as separate ar
 <dependency>
   <groupId>com.github.EzFramework</groupId>
   <artifactId>jaker</artifactId>
-  <version>1.0.3</version>
+  <version>1.0.4</version>
 </dependency>
 <!-- Include the English locale pack if you need en-US datasets at runtime -->
 <dependency>
   <groupId>com.github.EzFramework</groupId>
   <artifactId>jaker-data-en-US</artifactId>
-  <version>1.0.3</version>
+  <version>1.0.4</version>
 </dependency>
 ```
 
@@ -178,7 +178,7 @@ For other locales, replace the artifactId with the desired pack, e.g. `jaker-dat
 <dependency>
   <groupId>com.github.EzFramework</groupId>
   <artifactId>jaker-data-fr</artifactId>
-  <version>1.0.3</version>
+  <version>1.0.4</version>
 </dependency>
 ```
 
@@ -295,7 +295,7 @@ Alternatively, after packaging you can run the example main class directly when 
 
 ```bash
 mvn -pl jaker-example -am package
-java -cp jaker-example/target/jaker-example-1.0.3.jar:jaker/target/jaker-1.0.3.jar:jaker-data-en-US/target/jaker-data-en-US-1.0.3.jar \
+java -cp jaker-example/target/jaker-example-1.0.4.jar:jaker/target/jaker-1.0.4.jar:jaker-data-en-US/target/jaker-data-en-US-1.0.4.jar \
   com.github.ezframework.jakerexample.Demo
 ```
 
@@ -348,13 +348,13 @@ Run the benchmarks (example options shown):
 
 ```bash
 # warmup 3, iterations 5, forks 2
-java -jar jaker-bench/target/jaker-bench-1.0.3-shaded.jar -wi 3 -i 5 -f 2
+java -jar jaker-bench/target/jaker-bench-1.0.4-shaded.jar -wi 3 -i 5 -f 2
 ```
 
 For a quick smoke-run (useful in CI or to verify the jar runs):
 
 ```bash
-java -jar jaker-bench/target/jaker-bench-1.0.3-shaded.jar -wi 0 -i 1 -f 1
+java -jar jaker-bench/target/jaker-bench-1.0.4-shaded.jar -wi 0 -i 1 -f 1
 ```
 
 Benchmarks are implemented using JMH; consult `jaker-bench/src/main/java/com/github/ezframework/jaker/bench/FakerBench.java` for details and add more scenarios as needed.
@@ -375,7 +375,7 @@ Note on JVM version
 This project targets Java 21 (LTS) (see parent POM). The shaded bench JAR and the generated JMH classes are compiled for Java 21 and therefore require a Java 21 runtime to execute. If your system default `java` is an older JDK (for example Java 17), running the bench JAR will fail with an UnsupportedClassVersionError. To run benchmarks using a specific JDK install, invoke the desired `java` executable directly:
 
 ```bash
-/path/to/jdk-21/bin/java -jar jaker-bench/target/jaker-bench-1.0.3.jar -wi 3 -i 5 -f 2
+/path/to/jdk-21/bin/java -jar jaker-bench/target/jaker-bench-1.0.4.jar -wi 3 -i 5 -f 2
 ```
 
 If you cannot install Java 21, an alternative is to rebuild the project with a lower `maven.compiler.release` (for example 17) but note this changes the compilation target for all modules and may not match the intended Java support of the library.
