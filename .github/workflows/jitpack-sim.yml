@@ -40,4 +40,4 @@ jobs:
         run: mvn --version
 
       - name: Run JitPack install command
-        run: mvn install -DskipTests -Dcheckstyle.skip=true -B -ntp
+        run: mvn install -DskipTests -Dcheckstyle.skip=true -B
