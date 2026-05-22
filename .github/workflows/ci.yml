@@ -26,11 +26,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Set up JDK 25
+      - name: Set up JDK 21
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: '21'
           cache: maven
 
       - name: Build and run tests (with JaCoCo)
@@ -63,7 +63,7 @@ jobs:
       fail-fast: false
       matrix:
         os: ['ubuntu-latest', 'windows-latest', 'macos-latest']
-        java: ['25']
+        java: ['21']
         profile: ['smoke']
 
     steps:
@@ -174,7 +174,7 @@ jobs:
             }
 
             const testOrder = ['firstName', 'fullPerson', 'numberBetween', 'createFaker'];
-            const lines = ['## Benchmark results', '', '> Averaged across Linux, Windows and macOS — JDK 25', ''];
+            const lines = ['## Benchmark results', '', '> Averaged across Linux, Windows and macOS — JDK 21', ''];
 
             for (const test of testOrder) {
               if (!grouped[test]) continue;
