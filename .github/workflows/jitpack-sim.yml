@@ -1,0 +1,43 @@
+name: JitPack Simulation
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jitpack-sim-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  jitpack-sim:
+    name: Simulate JitPack build (Maven 3.5.4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Maven 3.5.4 (matches JitPack bundled version)
+        run: |
+          wget -q https://archive.apache.org/dist/maven/maven-3/3.5.4/binaries/apache-maven-3.5.4-bin.tar.gz
+          tar xzf apache-maven-3.5.4-bin.tar.gz -C "$HOME"
+          echo "$HOME/apache-maven-3.5.4/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Maven version
+        run: mvn --version
+
+      - name: Run JitPack install command
+        run: mvn install -DskipTests -Dcheckstyle.skip=true -B -ntp
