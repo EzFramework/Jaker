@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.github.EzFramework</groupId>
   <artifactId>Jaker</artifactId>
-  <version>1.0.5</version>
+  <version>1.0.6</version>
   <packaging>pom</packaging>
   <name>Jaker</name>
 
@@ -55,14 +55,14 @@
       <plugins>
         <plugin>
           <artifactId>maven-compiler-plugin</artifactId>
-          <version>3.15.0</version>
+          <version>3.11.0</version>
           <configuration>
             <release>${maven.compiler.release}</release>
           </configuration>
         </plugin>
         <plugin>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>3.5.5</version>
+          <version>3.2.5</version>
           <configuration>
             <useModulePath>false</useModulePath>
           </configuration>
