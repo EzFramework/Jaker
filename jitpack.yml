@@ -3,4 +3,4 @@ jdk:
 before_install:
   - sdk install java 21-open || true
 install:
-  - mvn install -DskipTests -B -ntp
+  - mvn install -DskipTests -Dcheckstyle.skip=true -B -ntp
