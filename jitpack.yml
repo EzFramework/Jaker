@@ -1,6 +1,6 @@
 jdk:
-  - openjdk25
+  - openjdk21
 before_install:
-  - sdk install java 25-open || true
+  - sdk install java 21-open || true
 install:
   - mvn install -DskipTests -B -ntp
