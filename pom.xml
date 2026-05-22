@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.github.EzFramework</groupId>
   <artifactId>Jaker</artifactId>
-  <version>1.0.4</version>
+  <version>1.0.5</version>
   <packaging>pom</packaging>
   <name>Jaker</name>
 
@@ -42,7 +42,7 @@
     <maven.compiler.release>21</maven.compiler.release>
     <junit.jupiter.version>6.0.3</junit.jupiter.version>
     <!-- Checkstyle configuration -->
-    <maven.checkstyle.plugin.version>3.4.0</maven.checkstyle.plugin.version>
+    <maven.checkstyle.plugin.version>3.2.2</maven.checkstyle.plugin.version>
     <checkstyle.skip>false</checkstyle.skip>
   <!-- JaCoCo (test coverage) -->
   <jacoco.version>0.8.14</jacoco.version>
